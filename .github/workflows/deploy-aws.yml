@@ -49,8 +49,7 @@ jobs:
         run: |
           hugo \
             --gc \
-            --minify \
-            --baseURL "/"
+            --minify
         working-directory: ./landing
 
       - name: Configure AWS Credentials (OIDC)
