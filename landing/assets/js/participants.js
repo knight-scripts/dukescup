@@ -1,5 +1,6 @@
 // Fills the participant tables from the public Google Sheet.
-// Each nomination is one sheet. Rows 3 and below hold Name, Club, Status.
+// Each nomination is one sheet. Cell C1 holds the number of places,
+// row 2 the headers, and rows 3 and below Name, Club, Status.
 (function () {
   "use strict";
 
@@ -47,7 +48,7 @@
   function sheetUrl(sheet, gid) {
     return (
       "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(sheet) +
-      "/gviz/tq?tqx=out:csv&headers=0&range=A3:C&gid=" + encodeURIComponent(gid)
+      "/gviz/tq?tqx=out:csv&headers=0&range=A1:C&gid=" + encodeURIComponent(gid)
     );
   }
 
@@ -72,11 +73,10 @@
     return td;
   }
 
-  function render(section, people) {
+  function render(section, people, places) {
     const count = section.querySelector(".nomination-count");
     const table = section.querySelector(".nomination-table");
     const tbody = table.querySelector("tbody");
-    const places = Number(section.dataset.places) || 0;
     const waitlist = people.filter((p) => p.status === "waitlist").length;
     const entered = people.length - waitlist;
 
@@ -113,7 +113,10 @@
       if (!response.ok) {
         throw new Error("HTTP " + response.status);
       }
-      render(section, toPeople(parseCsv(await response.text())));
+      const rows = parseCsv(await response.text());
+      // Without a valid number in C1 the count shows no places.
+      const places = Number.parseInt((rows[0] || [])[2], 10) || 0;
+      render(section, toPeople(rows.slice(2)), places);
     } catch (err) {
       console.error("participants:", section.dataset.gid, err);
       count.textContent = "Could not load the list. Please try again later.";

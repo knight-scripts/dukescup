@@ -5,7 +5,7 @@
 {{- end -}}
 <div class="participants" data-sheet="{{ $sheet }}">
 {{- range .Page.Params.nominations }}
-  <section class="nomination" data-gid="{{ .gid }}" data-places="{{ .places }}">
+  <section class="nomination" data-gid="{{ .gid }}">
     <h2>{{ .title }}</h2>
     <p class="nomination-count">Loading…</p>
     <table class="nomination-table" hidden>
