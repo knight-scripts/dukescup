@@ -16,6 +16,8 @@ title: "Applications"
 
 You can pick one main category and as many secondary ones as you like. Main applications are accepted first.
 
+Payment opens on December 21. See the [payment rules and bank details]({{< relref "/payment" >}}).
+
 **📅 Tournament:** February 20–21, 2027
 
 **📍 Location:** Novi Sad, Serbia (venue TBA)

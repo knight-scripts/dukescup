@@ -8,6 +8,9 @@ landing/resources/_gen/
 # Print-ready documents
 print-ready/
 
+# Social media texts and other materials (kept local, not on GitHub)
+materials/
+
 # OS generated files
 .DS_Store
 .DS_Store?
